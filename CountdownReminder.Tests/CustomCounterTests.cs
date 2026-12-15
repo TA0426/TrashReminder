@@ -89,4 +89,32 @@ public class CustomCounterTests
         //Assert
         Assert.Equal(TimeSpan.Zero, remainingTime);
     }
+    [Theory]
+    [InlineData(48, false, false)]
+    [InlineData(48, true, false)]
+    [InlineData(72, false, false)]
+    [InlineData(72, true, false)]
+    [InlineData(96, false, true)]
+    [InlineData(96, true, false)]
+
+
+    public void OvertimeWorksAsIntended(int elapsedHours, bool autoStop, bool expectedOvertime)
+    {
+        //Arrange  
+        var customCounter = new CustomCounter();
+        customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 1, 0, 0);
+        // public DateTime(int year, int month, int day, int hour, int minute, int second);
+
+        var currentTime = customCounter.StartedTimerTime.AddHours(elapsedHours);
+
+        customCounter.ChoiceForStoppingAtEndOfDuration = autoStop;
+        customCounter.DurationOfTimer = TimeSpan.FromDays(3);
+
+        //Act
+        var actualOvertime = customCounter.Overtime(currentTime);
+
+        //Assert
+
+        Assert.Equal(expectedOvertime, actualOvertime);
+    }
 }
