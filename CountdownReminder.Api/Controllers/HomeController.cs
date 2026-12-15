@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using TrashReminder.Models;
+using CountdownReminder.Api.Models;
 
-namespace TrashReminder.Controllers;
+namespace CountdownReminder.Api.Controllers;
 
 public class HomeController : Controller
 {

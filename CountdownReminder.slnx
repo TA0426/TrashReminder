@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CountdownReminder.Api/CountdownReminder.Api.csproj" />
+  <Project Path="CountdownReminder.Core/CountdownReminder.Core.csproj" />
+  <Project Path="CountdownReminder.Tests/CountdownReminder.Tests.csproj" />
+</Solution>
