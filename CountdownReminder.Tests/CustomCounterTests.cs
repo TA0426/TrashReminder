@@ -138,6 +138,6 @@ public class CustomCounterTests
 
         //Assert
         Assert.Equal(TimeSpan.FromHours(48), remainingTime);
-        Assert.True(customCounter.ManualStopTimer);
+        Assert.Equal(stopTime, customCounter.StoppedTimerTime);
     }
 }
