@@ -9,10 +9,12 @@ public class CustomCounter
     public bool ManualStopTimer { get; set; }
     public bool ManualResetTimer { get; set; }
     public DateTime? ManualPauseTimer { get; set; }
+    public DateTime? StoppedTimerTime { get; set; }
 
     public TimeSpan ElapsedTime(DateTime currentTime)
     {
-        System.TimeSpan elapsedTime = currentTime.Subtract(StartedTimerTime);
+        var endTime = StoppedTimerTime ?? currentTime;
+        System.TimeSpan elapsedTime = endTime.Subtract(StartedTimerTime);
         return elapsedTime;
     }
 
@@ -32,5 +34,11 @@ public class CustomCounter
     public bool Overtime(DateTime currentTime)
     {
         return RemainingTime(currentTime) < TimeSpan.Zero;
+    }
+
+    public void StopTimer(DateTime stopTime)
+    {
+        ManualStopTimer = true;
+        StoppedTimerTime = stopTime;
     }
 }
