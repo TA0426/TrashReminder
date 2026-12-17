@@ -140,4 +140,30 @@ public class CustomCounterTests
         Assert.Equal(TimeSpan.FromHours(48), remainingTime);
         Assert.Equal(stopTime, customCounter.StoppedTimerTime);
     }
+    [Fact]
+    public void ManualResetTimerTDD()
+    {
+        //Arrange  -- 24 hours has passed
+
+        var customCounter = new CustomCounter();
+        customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 12, 0, 0);
+        var stopTime = customCounter.StartedTimerTime.AddHours(24);
+        var currentTime = stopTime.AddHours(12);
+        customCounter.DurationOfTimer = TimeSpan.FromHours(72);
+
+        // public DateTime(int year, int month, int day, int hour, int minute, int second);
+
+        //Act
+
+        customCounter.StopTimer(stopTime);
+        customCounter.ResetTimer(currentTime);
+        var remainingTime = customCounter.RemainingTime(currentTime);
+
+        //Assert
+
+        Assert.Equal(currentTime, customCounter.StartedTimerTime);
+        Assert.Null(customCounter.StoppedTimerTime);
+        Assert.Equal(TimeSpan.FromHours(72), customCounter.DurationOfTimer);
+        Assert.Equal(TimeSpan.FromHours(72), remainingTime);
+    }
 }
