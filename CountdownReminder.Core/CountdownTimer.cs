@@ -1,6 +1,6 @@
 namespace CountdownReminder.Core;
 
-public class CustomCounter
+public class CountdownTimer
 {
     public string? TrackerName { get; set; }
     public DateTime StartedTimerTime { get; set; }

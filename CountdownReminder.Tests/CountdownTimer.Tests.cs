@@ -3,13 +3,13 @@ using CountdownReminder.Core;
 namespace CountdownReminder.Tests;
 
 
-public class CustomCounterTests
+public class CountdownTimerTests
 {
     [Fact]
     public void StopCountAfter3Days()
     {
         //Arrange  -- 96 hours has passed
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 1, 0, 0);
         // public DateTime(int year, int month, int day, int hour, int minute, int second);
         var currentTime = new DateTime(2026, 12, 24, 1, 0, 0);
@@ -26,7 +26,7 @@ public class CustomCounterTests
     public void CountKeepsGoingAfterWithoutAutoStop()
     {
         // Arrange -- 96 hours passed and keeps going
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 1, 0, 0);
         var currentTime = new DateTime(2026, 12, 24, 1, 0, 0);
         customCounter.DurationOfTimer = TimeSpan.FromDays(3);
@@ -42,7 +42,7 @@ public class CustomCounterTests
     public void BeforeCountIsFinishedWithAutomaticStop()
     {
         //Arrange  -- 48 hours has passed
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 1, 0, 0);
         // public DateTime(int year, int month, int day, int hour, int minute, int second);
         var currentTime = new DateTime(2026, 12, 22, 1, 0, 0);
@@ -59,7 +59,7 @@ public class CustomCounterTests
     public void BeforeCountIsFinishedWithoutAutomaticStop()
     {
         //Arrange  -- 48 hours has passed
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 1, 0, 0);
         // public DateTime(int year, int month, int day, int hour, int minute, int second);
         var currentTime = new DateTime(2026, 12, 22, 1, 0, 0);
@@ -76,7 +76,7 @@ public class CustomCounterTests
     public void StopsExactlyAtCountdown()
     {
         //Arrange  -- 72 hours has passed
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 1, 0, 0);
         // public DateTime(int year, int month, int day, int hour, int minute, int second);
         var currentTime = new DateTime(2026, 12, 23, 1, 0, 0);
@@ -101,7 +101,7 @@ public class CustomCounterTests
     public void OvertimeWorksAsIntended(int elapsedHours, bool autoStop, bool expectedOvertime)
     {
         //Arrange  
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 1, 0, 0);
         // public DateTime(int year, int month, int day, int hour, int minute, int second);
 
@@ -123,7 +123,7 @@ public class CustomCounterTests
     {
         //Arrange  -- 24 hours has passed
 
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 12, 0, 0);
         var stopTime = customCounter.StartedTimerTime.AddHours(24);
         var currentTime = stopTime.AddHours(24);
@@ -145,7 +145,7 @@ public class CustomCounterTests
     {
         //Arrange  -- 24 hours has passed
 
-        var customCounter = new CustomCounter();
+        var customCounter = new CountdownTimer();
         customCounter.StartedTimerTime = new DateTime(2026, 12, 20, 12, 0, 0);
         var stopTime = customCounter.StartedTimerTime.AddHours(24);
         var currentTime = stopTime.AddHours(12);
