@@ -39,4 +39,10 @@ public class CustomCounter
     {
         StoppedTimerTime = stopTime;
     }
+
+    public void ResetTimer(DateTime currentTime)
+    {
+        StartedTimerTime = currentTime;
+        StoppedTimerTime = null;
+    }
 }
