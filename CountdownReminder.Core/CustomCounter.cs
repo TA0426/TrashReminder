@@ -6,7 +6,6 @@ public class CustomCounter
     public DateTime StartedTimerTime { get; set; }
     public TimeSpan DurationOfTimer { get; set; }
     public bool ChoiceForStoppingAtEndOfDuration { get; set; }
-    public bool ManualStopTimer { get; set; }
     public bool ManualResetTimer { get; set; }
     public DateTime? ManualPauseTimer { get; set; }
     public DateTime? StoppedTimerTime { get; set; }
@@ -38,7 +37,6 @@ public class CustomCounter
 
     public void StopTimer(DateTime stopTime)
     {
-        ManualStopTimer = true;
         StoppedTimerTime = stopTime;
     }
 }
