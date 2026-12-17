@@ -126,7 +126,7 @@ public class CountdownTimerTests
 
         //Act
 
-        customCounter.StopTimer(stopTime);
+        customCounter.Stop(stopTime);
         var remainingTime = customCounter.RemainingTime(currentTime);
 
         //Assert
@@ -146,8 +146,8 @@ public class CountdownTimerTests
 
         //Act
 
-        customCounter.StopTimer(stopTime);
-        customCounter.ResetTimer(currentTime);
+        customCounter.Stop(stopTime);
+        customCounter.Restart(currentTime);
         var remainingTime = customCounter.RemainingTime(currentTime);
 
         //Assert
