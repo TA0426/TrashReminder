@@ -34,12 +34,12 @@ public class CountdownTimer
         return RemainingTime(currentTime) < TimeSpan.Zero;
     }
 
-    public void StopTimer(DateTime stopTime)
+    public void Stop(DateTime stopTime)
     {
         StoppedTimerTime = stopTime;
     }
 
-    public void ResetTimer(DateTime currentTime)
+    public void Restart(DateTime currentTime)
     {
         StartedTimerTime = currentTime;
         StoppedTimerTime = null;
