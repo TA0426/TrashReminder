@@ -1,12 +1,11 @@
 namespace CountdownReminder.Core;
 
-public class CustomCounter
+public class CountdownTimer
 {
     public string? TrackerName { get; set; }
     public DateTime StartedTimerTime { get; set; }
     public TimeSpan DurationOfTimer { get; set; }
     public bool ChoiceForStoppingAtEndOfDuration { get; set; }
-    public bool ManualResetTimer { get; set; }
     public DateTime? ManualPauseTimer { get; set; }
     public DateTime? StoppedTimerTime { get; set; }
 
@@ -35,8 +34,14 @@ public class CustomCounter
         return RemainingTime(currentTime) < TimeSpan.Zero;
     }
 
-    public void StopTimer(DateTime stopTime)
+    public void Stop(DateTime stopTime)
     {
         StoppedTimerTime = stopTime;
+    }
+
+    public void Restart(DateTime currentTime)
+    {
+        StartedTimerTime = currentTime;
+        StoppedTimerTime = null;
     }
 }
